@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +26,10 @@ jobs:
         run: |
           set -euo pipefail
           bundle="src-tauri/target/aarch64-apple-darwin/release/bundle"
-          codesign --verify --deep --strict --verbose=2 "$bundle/macos/Govee Pixelstudio.app"
+          app="$bundle/macos/Govee Pixelstudio.app"
+          executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/$executable"
+          codesign --verify --deep --strict --verbose=2 "$app"
           codesign --display --verbose=4 "$bundle/macos/Govee Pixelstudio.app"
           dmg="$(find "$bundle/dmg" -maxdepth 1 -name '*.dmg' -print -quit)"
           test -n "$dmg"
