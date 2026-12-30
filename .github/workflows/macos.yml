@@ -28,7 +28,7 @@ jobs:
           bundle="src-tauri/target/aarch64-apple-darwin/release/bundle"
           app="$bundle/macos/Govee Pixelstudio.app"
           executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/$executable"
+          lipo "$app/Contents/MacOS/$executable" -verify_arch arm64
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign --display --verbose=4 "$bundle/macos/Govee Pixelstudio.app"
           dmg="$(find "$bundle/dmg" -maxdepth 1 -name '*.dmg' -print -quit)"
