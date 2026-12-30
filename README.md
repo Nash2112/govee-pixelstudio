@@ -1,68 +1,50 @@
 # Govee Pixelstudio
 
-Ein unabhängiger deutschsprachiger Pixelgrafik- und Animationseditor für das Govee H6811 mit genau **40 × 12 LEDs**. Keine Govee- oder ChatGPT-Anmeldung nötig. Die App arbeitet lokal. Govee ist eine Marke des jeweiligen Rechteinhabers; dies ist kein offizielles Govee-Produkt.
+**Deine Ideen als Lichtanimation – für das Govee H6811 (40 × 12 LEDs).**
+
+Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigene Motive, Laufschriften und Animationen und importiere sie anschließend in Govee Home. Es ist keine Anmeldung notwendig.
+
+## Download
+
+| Version | Plattform |
+| --- | --- |
+| [Mac-App (.dmg)](https://github.com/Nash2112/govee-pixelstudio/releases) | macOS, Apple Silicon (M1 und neuer) – sobald der erste erfolgreiche Build veröffentlicht ist |
+| [Webversion herunterladen (ZIP)](https://github.com/Nash2112/govee-pixelstudio/archive/refs/heads/main.zip) | Windows, macOS, Linux – läuft offline im Browser |
+
+**Mac:** DMG öffnen und Govee Pixelstudio in den Ordner Programme ziehen. Die App ist derzeit nicht mit einer Apple Developer ID signiert oder notarisiert; macOS kann daher beim ersten Start eine Sicherheitsmeldung anzeigen.
+
+**Web:** ZIP entpacken und `web/index.html` doppelt anklicken. Keine Installation oder Internetverbindung erforderlich.
 
 ## Funktionen
 
-- 480-Pixel-Zeicheneditor mit Farbauswahl, Radierer und Füllwerkzeug
-- Zehn Animationsbilder, LED-Live-Vorschau, einstellbare Bilddauer
-- Textgenerator: Höhe 5–12 Pixel, Breite 1×–3×, Laufschrift
-- Silvester, Countdown, Jahreszeiten und weitere Vorlagen
-- PNG/GIF/ZIP-Export in 40 × 12 Pixeln; JSON-Projektdateien
-- Native macOS-Speicherdialoge; eigenständige Offline-Webversion
+- Pixelgenaues Raster mit 40 × 12 LEDs (480 Pixel)
+- Zeichnen, Radieren, Füllen, freie Farbwahl und Bildimport
+- Bis zu zehn Animationsbilder mit Live-Vorschau und einstellbarer Geschwindigkeit
+- Textgenerator mit Schrifthöhe von 5 bis 12 Pixeln und variabler Breite
+- Animierte Vorlagen für Silvester, Countdown, Jahreszeiten und mehr
+- PNG-, GIF- und ZIP-Export in Originalauflösung
+- Speichern und Laden eigener Projekte als JSON
 
-PNG ist beim H6811 erprobt. Ob ein direkt importiertes GIF als Animation übernommen wird, kann von App/Modell abhängen; andernfalls die PNG-Einzelbilder importieren.
+## So geht's
 
-## Einfach ausprobieren (ohne Kompilieren)
+1. Ein Motiv wählen oder selbst zeichnen.
+2. Bei Bedarf weitere Animationsbilder erstellen und in der Live-Vorschau abspielen.
+3. Das Motiv als PNG, GIF oder als ZIP mit Einzelbildern exportieren.
+4. In der Govee Home App das H6811 öffnen, im DIY-Grafikeditor das Bildsymbol auswählen und die Datei importieren.
+5. Anwenden und speichern.
 
-Die Datei `web/index.html` im Browser öffnen. Sie funktioniert auch offline. Für die fertige Mac-App siehe unten.
-
-## macOS (M1 und neuer) mit GitHub Actions
-
-1. Einen neuen öffentlichen GitHub-Repository namens `govee-pixelstudio` anlegen.
-2. Alle Dateien und Ordner dieses Projekts einschließlich des versteckten Ordners `.github` in den Branch `main` übernehmen. Keine Zugangsdaten veröffentlichen. GitHub Desktop oder Git sind dafür geeignet.
-3. Im Repository **Actions → macOS-App erstellen** öffnen. Ein Push auf main löst den Build aus; alternativ über **Run workflow** starten.
-4. Nach erfolgreichem Build den Job öffnen und unter **Artifacts** das ZIP `Govee-Pixelstudio-macOS-Apple-Silicon` herunterladen. Entpacken, DMG öffnen und die App in Programme ziehen.
-
-Für eine öffentliche Release-Datei einen Tag setzen (z. B. `v0.2.0`) und pushen. Der Workflow erstellt bei einem erfolgreichen Tag-Build ein Release mit DMG.
-
-Über die Kommandozeile, wenn GitHub CLI installiert ist:
-```sh
-gh auth login --web --git-protocol https
-git init -b main
-git add .
-git commit -m "Initial release of Govee Pixelstudio"
-gh repo create govee-pixelstudio --public --source=. --remote=origin --push
-git tag v0.2.0
-git push origin v0.2.0
-```
-Die Befehle im entpackten Projektordner ausführen; bei einem schon existierenden Repository die Remote-Adresse entsprechend einrichten.
-
-## Lokal auf dem Mac kompilieren
-
-Voraussetzungen: Apple Command Line Tools (ggf. vollständiges Xcode), Node.js 22 oder neuer, Rust stable (rustup).
-
-```sh
-xcode-select --install
-rustup target add aarch64-apple-darwin
-npm install
-npm run build:mac
-```
-Bei bereits installierten Command Line Tools kann der erste Schritt übersprungen werden.
-Ergebnisse:
-- `src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Govee Pixelstudio.app`
-- `src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/`
-
-Die Build-Konfiguration ist für Apple Silicon. Die App ist ohne Developer-ID-Signatur und ohne Apple-Notarisierung vorgesehen. macOS kann deshalb den ersten Start blockieren; nur selbst gebaute oder aus dem eigenen vertrauenswürdigen Repository geladene Versionen verwenden. Eine regulär signierte und notarisierte öffentliche Distribution setzt entsprechende Apple-Zertifikate voraus.
+PNG-Import ist am H6811 erprobt. Die Unterstützung animierter GIFs kann von Modell und App-Version abhängen; bei Bedarf die einzelnen PNGs importieren.
 
 ## Datenschutz
 
-Alle Grafiken und Projektdateien bleiben lokal. Keine Telemetrie, keine Govee-API, keine Internetverbindung erforderlich. Persönliche Fotos und Motive sind nicht Teil dieses Repositorys.
+Das Pixelstudio arbeitet lokal. Die Grafiken werden nicht an einen Server übertragen. Keine Telemetrie, keine Govee-API, keine ChatGPT-Anmeldung.
+
+## Mitmachen
+
+Ideen, Fehlerberichte und Verbesserungen sind willkommen: [Issues](https://github.com/Nash2112/govee-pixelstudio/issues).
+
+Für Entwickler: [Build- und Release-Anleitung](DEVELOPMENT.md).
 
 ## Lizenz
 
-MIT, siehe LICENSE. Drittanbieter-Abhängigkeiten (Tauri und Rust-Crates) unter ihren jeweiligen Lizenzen.
-
-## Entwicklungsstand
-
-Die bestehende Browser-Version ist lauffähig. Die Mac-Hülle und der CI-Workflow sind vorbereitet; der erste native macOS-Build und ein Funktionstest am Mac stehen noch aus.
+[MIT](LICENSE). Dies ist ein unabhängiges Projekt und kein offizielles Produkt von Govee.
