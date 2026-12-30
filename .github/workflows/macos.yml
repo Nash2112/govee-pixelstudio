@@ -21,6 +21,20 @@ jobs:
         run: npm install
       - name: App und DMG für Apple Silicon erstellen
         run: npm run build:mac
+      - name: App-Signatur und Installationsabbild prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="src-tauri/target/aarch64-apple-darwin/release/bundle"
+          codesign --verify --deep --strict --verbose=2 "$bundle/macos/Govee Pixelstudio.app"
+          codesign --display --verbose=4 "$bundle/macos/Govee Pixelstudio.app"
+          dmg="$(find "$bundle/dmg" -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          hdiutil verify "$dmg"
+          mountpoint="$(mktemp -d)"
+          trap 'hdiutil detach "$mountpoint" >/dev/null 2>&1 || true; rmdir "$mountpoint" 2>/dev/null || true' EXIT
+          hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mountpoint"
+          codesign --verify --deep --strict --verbose=2 "$mountpoint/Govee Pixelstudio.app"
       - name: DMG verpacken
         uses: actions/upload-artifact@v4
         with:
@@ -39,5 +53,5 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag existiert bereits; das neue CI-Artefakt bleibt verfügbar."
           else
-            gh release create "$tag" src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg --target "$GITHUB_SHA" --title "Govee Pixelstudio $tag" --notes "Mac mit Apple Silicon (M1 und neuer). Nicht mit Apple Developer ID signiert oder notarisiert."
+            gh release create "$tag" src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg --target "$GITHUB_SHA" --title "Govee Pixelstudio $tag" --notes "Mac mit Apple Silicon (M1 und neuer). Ad-hoc signiert; App-Bundle und DMG-Signatur im Build geprüft. Nicht mit Apple Developer ID signiert oder notarisiert."
           fi
