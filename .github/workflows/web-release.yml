@@ -1,0 +1,42 @@
+name: HTML-Version veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/index.html'
+      - 'package.json'
+      - '.github/workflows/web-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Eigenständige HTML-Datei vorbereiten und JavaScript prüfen
+        run: |
+          set -euo pipefail
+          cp web/index.html Govee-Pixelstudio.html
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('Govee-Pixelstudio.html', 'utf8');
+          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) throw new Error('JavaScript fehlt');
+          for (const script of scripts) new Function(script[1]);
+          NODE
+      - name: Unabhängiges Web-Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tag="web-v${version}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Web-Release $tag existiert bereits."
+          else
+            gh release create "$tag" Govee-Pixelstudio.html --target "$GITHUB_SHA" --latest=false --title "Govee Pixelstudio Web v${version}" --notes "Eigenständige HTML-Version. Herunterladen und im Browser öffnen. Keine Anmeldung, Installation oder Internetverbindung nötig. Für macOS, Windows und Linux."
+          fi

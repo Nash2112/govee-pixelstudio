@@ -9,11 +9,12 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 | Version | Plattform |
 | --- | --- |
 | [Mac-App (.dmg)](https://github.com/Nash2112/govee-pixelstudio/releases) | macOS, Apple Silicon (M1 und neuer) – sobald der erste erfolgreiche Build veröffentlicht ist |
-| [Webversion herunterladen (ZIP)](https://github.com/Nash2112/govee-pixelstudio/archive/refs/heads/main.zip) | Windows, macOS, Linux – läuft offline im Browser |
+| [HTML-Datei herunterladen](https://github.com/Nash2112/govee-pixelstudio/blob/main/web/index.html) | macOS, Windows, Linux – eine einzelne Datei, läuft offline im Browser |
+| [Web-Releases (.html)](https://github.com/Nash2112/govee-pixelstudio/releases?q=web-v&expanded=true) | Eigenständige, versionierte HTML-Downloads, unabhängig vom Mac-Build |
 
 **Mac:** DMG öffnen und Govee Pixelstudio in den Ordner Programme ziehen. Ab Version 0.3.1 ist das App-Bundle ad-hoc signiert und wird vor der Veröffentlichung auf Integrität geprüft. Die App besitzt keine Apple Developer ID und ist nicht notarisiert; macOS kann beim ersten Start weiterhin eine Sicherheitsmeldung anzeigen. Version 0.3.0 hatte einen Signaturfehler; bitte die neuere Version verwenden.
 
-**Web:** ZIP entpacken und `web/index.html` doppelt anklicken. Keine Installation oder Internetverbindung erforderlich.
+**Web:** Den HTML-Link öffnen und oben rechts das Download-Symbol („Download raw file“) anklicken. Die heruntergeladene Datei `index.html` bzw. `Govee-Pixelstudio.html` per Doppelklick im Browser öffnen. Keine Installation, keine Anmeldung und keine Internetverbindung erforderlich.
 
 ## Funktionen
 
