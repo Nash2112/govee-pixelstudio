@@ -1,0 +1,35 @@
+name: macOS-App erstellen
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - name: Node-Abhängigkeiten installieren
+        run: npm install
+      - name: App und DMG für Apple Silicon erstellen
+        run: npm run build:mac
+      - name: DMG verpacken
+        uses: actions/upload-artifact@v4
+        with:
+          name: Govee-Pixelstudio-macOS-Apple-Silicon
+          path: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+      - name: Release bei Versions-Tag veröffentlichen
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg --title "Govee Pixelstudio ${GITHUB_REF_NAME}" --notes "Mac mit Apple Silicon (M1 und neuer). Nicht mit Apple Developer ID signiert oder notarisiert."

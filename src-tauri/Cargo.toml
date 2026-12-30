@@ -1,0 +1,13 @@
+[package]
+name = "govee-pixelstudio"
+version = "0.2.0"
+description = "Offline-Pixeleditor für das Govee H6811"
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
