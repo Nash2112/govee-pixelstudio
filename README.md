@@ -21,7 +21,8 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 - Zeichnen, Radieren, Füllen, freie Farbwahl und Bildimport
 - Bis zu zehn Animationsbilder mit Live-Vorschau und einstellbarer Geschwindigkeit
 - Textgenerator mit Schrifthöhe von 5 bis 12 Pixeln und variabler Breite
-- Animierte Vorlagen für Silvester, Countdown, Jahreszeiten und mehr
+- **40 animierte Motivvorlagen** in Kategorien mit Vorschau und Suche
+- Eigene Motivbibliothek: PNG/GIF/JSON importieren, Vorlagen speichern, umbenennen, löschen und als Motivpaket sichern
 - PNG-, GIF- und ZIP-Export in Originalauflösung
 - Speichern und Laden eigener Projekte als JSON
 
