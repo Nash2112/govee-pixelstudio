@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'); const assert=require('node:assert/strict'); const fs=require('node:fs'); const {pathToFileURL}=require('node:url'); const path=require('node:path');
-(async()=>{let browser=await chromium.launch({headless:true,args:['--no-sandbox']});let page=await browser.newPage({viewport:{width:1280,height:900},acceptDownloads:true});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(pathToFileURL(path.resolve(__dirname,'../web/index.html')).href);await page.waitForTimeout(300);
+(async()=>{let browser=await chromium.launch({headless:true,args:['--no-sandbox']});let page=await browser.newPage({viewport:{width:1280,height:900},acceptDownloads:true});let errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(pathToFileURL(path.resolve(__dirname,'../web/index.html')).href);await page.waitForTimeout(300);const version=require('../package.json').version;assert.equal(await page.locator('#appVersion').textContent(),'v'+version);assert.ok(await page.locator('#appVersion').isVisible());assert.match(await page.title(),new RegExp(version.replace(/\./g,'\\.')));
 let results=await page.evaluate(()=>{
  layoutOn=false;layoutLoop();
  let check=(b,m)=>{if(!b)throw Error(m)};
@@ -39,6 +39,6 @@ let results=await page.evaluate(()=>{
  let downloading=page.waitForEvent('download');await page.click('#gif');let dl=await downloading;assert.ok(dl.suggestedFilename().endsWith('.gif'));
  await page.selectOption('#exportFrames','10');await page.waitForTimeout(150);assert.equal(await page.locator('#gif').isDisabled(),true);
  await page.selectOption('#layoutMode','split');await page.locator('#layoutTexts input[type=text]').fill('2027');await page.click('#addMini');assert.equal(await page.locator('#miniLayers .layoutlayer').count(),1);
- await page.setViewportSize({width:390,height:844});let dims=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(dims[0]<=dims[1]+1,'mobile overflow '+dims);
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#appVersion').isVisible());let dims=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(dims[0]<=dims[1]+1,'mobile overflow '+dims);
  assert.deepEqual(errors,[]);await browser.close();console.log('PASS browser integration');
 })().catch(e=>{console.error(e);process.exit(1)});

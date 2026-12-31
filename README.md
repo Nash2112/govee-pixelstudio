@@ -53,7 +53,7 @@ Das Pixelstudio arbeitet lokal. Die Grafiken werden nicht an einen Server übert
 
 Ideen, Fehlerberichte und Verbesserungen sind willkommen: [Issues](https://github.com/Nash2112/govee-pixelstudio/issues).
 
-Für Entwickler: [Build- und Release-Anleitung](DEVELOPMENT.md).
+Für Entwickler: [Build- und Release-Anleitung](DEVELOPMENT.md). Die sichtbare Versionsnummer in Kopfzeile und Browser-Titel sowie die native App-Version werden aus `package.json` mit `npm run version:sync` synchronisiert. Die Build-Tests schlagen bei abweichenden Versionsangaben fehl.
 
 ## Lizenz
 
