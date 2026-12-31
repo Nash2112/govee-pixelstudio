@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2]||require('node:path').resolve(__dirname,'../web/index.html'),'utf8');
+const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const byId=new Map(),storage=new Map();
+class Elem{constructor(tag='DIV'){this.tagName=tag.toUpperCase();this.value='';this.children=[];this.style={};this.dataset={};this.classList={toggle(){},add(){}};this.checked=false;this.textContent='';this.width=40;this.height=12;this.listeners={};this.options=this.children}
+append(...a){this.children.push(...a);for(let n of a)n.parent=this}replaceChildren(...a){this.children.length=0;this.append(...a)}remove(){if(this.parent)this.parent.children.splice(this.parent.children.indexOf(this),1)}setAttribute(){}addEventListener(n,f){this.listeners[n]=f}getContext(){return {canvas:this,fillRect(){},beginPath(){},arc(){},fill(){}}}}
+for(const match of html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)){const el=new Elem(match[1]),tag=match[0];el.value=tag.match(/\bvalue="([^"]*)"/)?.[1]||'';el.min=tag.match(/\bmin="([^"]*)"/)?.[1];el.max=tag.match(/\bmax="([^"]*)"/)?.[1];el.checked=/\bchecked\b/.test(tag);byId.set(match[2],el);if(el.tagName==='SELECT'){let close=html.indexOf('</select>',match.index),part=html.slice(match.index,close);for(let m of part.matchAll(/<option([^>]*)>([^<]*)<\/option>/g)){let o=new Elem('OPTION');o.value=m[1].match(/value="([^"]*)"/)?.[1]||m[2];el.append(o);if(!el.value||m[1].includes('selected'))el.value=o.value}}}
+let ctx=vm.createContext({console,document:{getElementById:id=>byId.get(id),createElement:t=>new Elem(t)},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>0,clearTimeout(){},setInterval:()=>1,clearInterval(){},Uint8Array,Uint8ClampedArray,TextEncoder,Blob});vm.runInContext(code,ctx);
+const tests=fs.readFileSync(require('node:path').join(__dirname,'browser.cjs'),'utf8').split('let results=await page.evaluate(()=>{')[1].split('});console.log(results);')[0];const result=vm.runInContext('(()=>{'+tests+'})()',ctx);console.log(result);
+vm.runInContext("$('testFrames').value='160'; $('makeTest').onclick(); if(active!==160||frames.length!==160||thumbs.length!==160)throw Error('test frame activation');",ctx);
+assert.ok(vm.runInContext('gifEncode(frames.slice(0,active),150,false).length>0',ctx));
+console.log('PASS core, initialization, rendering logic, 160-frame GIF export');

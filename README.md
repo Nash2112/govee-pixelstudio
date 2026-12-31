@@ -8,7 +8,7 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 
 | Version | Plattform |
 | --- | --- |
-| [Mac-App (.dmg)](https://github.com/Nash2112/govee-pixelstudio/releases) | macOS, Apple Silicon (M1 und neuer) – sobald der erste erfolgreiche Build veröffentlicht ist |
+| [Mac-App (.dmg)](https://github.com/Nash2112/govee-pixelstudio/releases) | macOS, Apple Silicon (M1 und neuer) |
 | [HTML-Datei herunterladen](https://github.com/Nash2112/govee-pixelstudio/blob/main/web/index.html) | macOS, Windows, Linux – eine einzelne Datei, läuft offline im Browser |
 | [Web-Releases (.html)](https://github.com/Nash2112/govee-pixelstudio/releases?q=web-v&expanded=true) | Eigenständige, versionierte HTML-Downloads, unabhängig vom Mac-Build |
 
@@ -20,9 +20,13 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 
 - Pixelgenaues Raster mit 40 × 12 LEDs (480 Pixel)
 - Zeichnen, Radieren, Füllen, freie Farbwahl und Bildimport
-- Bis zu zehn Animationsbilder mit Live-Vorschau und einstellbarer Geschwindigkeit
+- 10 Bilder als DIY-Standard, bis zu 160 experimentelle Animationsbilder mit Live-Vorschau
 - Textgenerator mit Schrifthöhe von 5 bis 12 Pixeln und variabler Breite
 - **40 animierte Motivvorlagen** in Kategorien mit Vorschau und Suche
+- **Text- und Symbolstudio:** zwei unabhängig bewegte, positionierbare Textzeilen; große Schrift mit gegenläufigen Hälften, Zusammenführen und Auseinanderlaufen; fünf Schrifteffekte
+- **40 Mini-Grafiken** (inkl. Akku, Ladebalken, Sinuskurve und Sonnenaufgang), bis zu sechs frei positionierbare, skalierbare, spiegelbare und animierbare Symbol-Layer
+- Komprimierter GIF-Export mit optionaler Zusammenfassung gleicher Bilder, exakter Dateigrößenanzeige und einstellbaren Exportlimits
+- Testanimationen mit 10, 20, 40, 80 und 160 eindeutig unterscheidbaren Bildern
 - Eigene Motivbibliothek: PNG/GIF/JSON importieren, Vorlagen speichern, umbenennen, löschen und als Motivpaket sichern
 - PNG-, GIF- und ZIP-Export in Originalauflösung
 - Speichern und Laden eigener Projekte als JSON
@@ -35,7 +39,11 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 4. In der Govee Home App das H6811 öffnen, im DIY-Grafikeditor das Bildsymbol auswählen und die Datei importieren.
 5. Anwenden und speichern.
 
-PNG-Import ist am H6811 erprobt. Die Unterstützung animierter GIFs kann von Modell und App-Version abhängen; bei Bedarf die einzelnen PNGs importieren.
+PNG-Import ist am H6811 erprobt. GIF-Import und längere Animationen müssen am Gerät getestet werden. Die zehn DIY-Zeichenflächen sind keine belegte GIF- oder Speicherobergrenze. Govee veröffentlicht keine bestätigte interne Speichergröße oder maximale GIF-Bildanzahl für dieses Modell. Die einstellbaren Limits im Editor sind rein lokale Schutzgrenzen. Teste zunächst 10, danach 20, 40, 80 und 160 Bilder; bei Bedarf einzelne PNGs importieren.
+
+## Vorherige Version
+
+[Mac 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/v0.3.1) · [HTML 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/web-v0.3.1). Die alten Release-Dateien bleiben unverändert.
 
 ## Datenschutz
 

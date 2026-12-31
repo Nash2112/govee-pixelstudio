@@ -19,6 +19,8 @@ jobs:
           targets: aarch64-apple-darwin
       - name: Node-Abhängigkeiten installieren
         run: npm install
+      - name: Funktions- und GIF-Tests
+        run: npm run test:core
       - name: App und DMG für Apple Silicon erstellen
         run: npm run build:mac
       - name: App-Signatur und Installationsabbild prüfen

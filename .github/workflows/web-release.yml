@@ -5,6 +5,7 @@ on:
     paths:
       - 'web/index.html'
       - 'package.json'
+      - 'tests/**'
       - '.github/workflows/web-release.yml'
   workflow_dispatch:
 permissions:
@@ -17,6 +18,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Funktions- und Browser-Tests
+        run: |
+          npm install
+          npm run test:core
+          npx playwright install --with-deps chromium
+          npm run test:browser
       - name: Eigenständige HTML-Datei vorbereiten und JavaScript prüfen
         run: |
           set -euo pipefail

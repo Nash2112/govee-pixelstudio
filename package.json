@@ -1,15 +1,18 @@
 {
   "name": "govee-pixelstudio",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "description": "Unabhängiger Offline-Pixeleditor für das Govee H6811 (40 × 12).",
   "license": "MIT",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
-    "build:mac": "tauri build --target aarch64-apple-darwin --bundles app,dmg"
+    "build:mac": "tauri build --target aarch64-apple-darwin --bundles app,dmg",
+    "test:core": "node tests/core.cjs",
+    "test:browser": "node tests/browser.cjs"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0"
+    "@tauri-apps/cli": "^2.0.0",
+    "playwright": "^1.51.1"
   }
 }
