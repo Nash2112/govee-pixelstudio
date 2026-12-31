@@ -18,6 +18,12 @@ Du brauchst weder ein GitHub-Konto noch ChatGPT, eine App-Installation oder eine
 
 **Weitere Downloads:** [HTML-Version 0.4.4 (Direktdownload)](https://github.com/Nash2112/govee-pixelstudio/releases/download/web-v0.4.4/Govee-Pixelstudio.html) · [Alle HTML-Versionen](https://github.com/Nash2112/govee-pixelstudio/releases?q=web-v&expanded=true) · [Quellcode ansehen](https://github.com/Nash2112/govee-pixelstudio/blob/main/web/index.html).
 
+## Bedienungsanleitung (Deutsch)
+
+**[Ausführliche Schritt-für-Schritt-Anleitung öffnen](ANLEITUNG.md)** – von der ersten Vorlage über zweizeilige Laufschriften und den Export bis zur Übertragung auf iPhone/Android und zum Import in Govee Home.
+
+[Direkt zur GIF-Import-Anleitung](ANLEITUNG.md#gif-in-govee-home-importieren)
+
 ## macOS-App – experimentell, noch nicht regulär freigegeben
 
 Für Apple Silicon (M1 und neuer) gibt es experimentelle DMG-Builds. Die Architektur, Integrität und Ad-hoc-Signatur werden in GitHub Actions geprüft. Die Anwendung besitzt jedoch keine offizielle Apple Developer ID, ist **nicht von Apple notarisiert** und wurde nicht als reibungslos installierbare, reguläre Mac-App freigegeben. Ein erfolgreicher Build allein ist kein Nachweis, dass sie auf jedem Mac startet. Deshalb empfehlen wir auch auf dem Mac die oben verlinkte HTML-Version.
@@ -52,15 +58,17 @@ Diese Ausnahme betrifft die betreffende App; der allgemeine macOS-Sicherheitssch
 - PNG-, GIF- und ZIP-Export in Originalauflösung
 - Speichern und Laden eigener Projekte als JSON
 
-## So geht's
+## Schnellstart: Animation auf das Lichternetz übertragen
 
-1. Ein Motiv wählen oder selbst zeichnen.
-2. Bei Bedarf weitere Animationsbilder erstellen und in der Live-Vorschau abspielen.
-3. Das Motiv als PNG, GIF oder als ZIP mit Einzelbildern exportieren.
-4. In der Govee Home App das H6811 öffnen, im DIY-Grafikeditor das Bildsymbol auswählen und die Datei importieren.
-5. Anwenden und speichern.
+1. Ein Motiv wählen oder selbst zeichnen. Bei Text- und Symbolstudio auf **Layout in den Pixel-Editor übernehmen** klicken.
+2. Bei **Export für Govee** die Bildlimits kontrollieren und **GIF – Animation** wählen.
+3. Die eine GIF-Datei auf das Smartphone übertragen (z. B. per AirDrop oder USB).
+4. In Govee Home: **H6811 → DIY → + → Einfach → Effekt → GIF**. Gegebenenfalls mit dem Häkchen bestätigen.
+5. Unter **GIF hochladen** auf **+** tippen und die GIF-Datei auswählen. Anwenden und speichern, sofern angezeigt.
 
-PNG-Import ist am H6811 erprobt. GIF-Import und längere Animationen müssen am Gerät getestet werden. Die zehn DIY-Zeichenflächen sind keine belegte GIF- oder Speicherobergrenze. Govee veröffentlicht keine bestätigte interne Speichergröße oder maximale GIF-Bildanzahl für dieses Modell. Die einstellbaren Limits im Editor sind rein lokale Schutzgrenzen. Teste zunächst 10, danach 20, 40, 80 und 160 Bilder; bei Bedarf einzelne PNGs importieren.
+**Keine Einzelbilder manuell kopieren!** Die GIF-Datei enthält alle aktiven Animationsbilder. Die genaue Menübeschriftung hängt von der App-Version ab. [Ausführliche GIF- und PNG-Anleitung mit Fehlerhilfe](ANLEITUNG.md#gif-in-govee-home-importieren).
+
+Govee bestätigt den GIF-Import für H6811. Die vollständige Verarbeitung längerer GIFs muss am Gerät getestet werden. Die zehn DIY-Zeichenflächen sind keine belegte GIF- oder Speicherobergrenze; die Exportlimits sind lokale Editor-Einstellungen.
 
 ## Vorherige Version
 
