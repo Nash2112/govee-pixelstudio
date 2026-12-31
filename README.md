@@ -4,17 +4,38 @@
 
 Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigene Motive, Laufschriften und Animationen und importiere sie anschließend in Govee Home. Es ist keine Anmeldung notwendig.
 
-## Download
+## Download – empfohlene HTML-Version
 
-| Version | Plattform |
-| --- | --- |
-| [Mac-App (.dmg)](https://github.com/Nash2112/govee-pixelstudio/releases) | macOS, Apple Silicon (M1 und neuer) |
-| [HTML-Datei herunterladen](https://github.com/Nash2112/govee-pixelstudio/blob/main/web/index.html) | macOS, Windows, Linux – eine einzelne Datei, läuft offline im Browser |
-| [Web-Releases (.html)](https://github.com/Nash2112/govee-pixelstudio/releases?q=web-v&expanded=true) | Eigenständige, versionierte HTML-Downloads, unabhängig vom Mac-Build |
+### [⬇ Govee Pixelstudio als HTML herunterladen](https://github.com/Nash2112/govee-pixelstudio/releases/download/web-latest/Govee-Pixelstudio.html)
 
-**Mac:** DMG öffnen und Govee Pixelstudio in den Ordner Programme ziehen. Ab Version 0.3.1 ist das App-Bundle ad-hoc signiert und wird vor der Veröffentlichung auf Integrität geprüft. Die App besitzt keine Apple Developer ID und ist nicht notarisiert; macOS kann beim ersten Start weiterhin eine Sicherheitsmeldung anzeigen. Version 0.3.0 hatte einen Signaturfehler; bitte die neuere Version verwenden.
+**Windows · macOS · Linux | kostenlos | keine Installation**
 
-**Web:** Den HTML-Link öffnen und oben rechts das Download-Symbol („Download raw file“) anklicken. Die heruntergeladene Datei `index.html` bzw. `Govee-Pixelstudio.html` per Doppelklick im Browser öffnen. Keine Installation, keine Anmeldung und keine Internetverbindung erforderlich.
+1. Klicke auf den Download-Link. Die Datei `Govee-Pixelstudio.html` landet normalerweise im Ordner **Downloads**.
+2. Öffne diesen Ordner und klicke die heruntergeladene HTML-Datei doppelt an.
+3. Der Editor öffnet sich in deinem Standardbrowser. Fertig!
+
+Du brauchst weder ein GitHub-Konto noch ChatGPT, eine App-Installation oder eine Internetverbindung nach dem Download. Du kannst die Datei auch in einen eigenen Ordner verschieben oder eine Verknüpfung auf dem Desktop ablegen.
+
+**Weitere Downloads:** [HTML-Version 0.4.4 (Direktdownload)](https://github.com/Nash2112/govee-pixelstudio/releases/download/web-v0.4.4/Govee-Pixelstudio.html) · [Alle HTML-Versionen](https://github.com/Nash2112/govee-pixelstudio/releases?q=web-v&expanded=true) · [Quellcode ansehen](https://github.com/Nash2112/govee-pixelstudio/blob/main/web/index.html).
+
+## macOS-App – experimentell, noch nicht regulär freigegeben
+
+Für Apple Silicon (M1 und neuer) gibt es experimentelle DMG-Builds. Die Architektur, Integrität und Ad-hoc-Signatur werden in GitHub Actions geprüft. Die Anwendung besitzt jedoch keine offizielle Apple Developer ID, ist **nicht von Apple notarisiert** und wurde nicht als reibungslos installierbare, reguläre Mac-App freigegeben. Ein erfolgreicher Build allein ist kein Nachweis, dass sie auf jedem Mac startet. Deshalb empfehlen wir auch auf dem Mac die oben verlinkte HTML-Version.
+
+[Experimentelle Mac-Builds und frühere Versionen](https://github.com/Nash2112/govee-pixelstudio/releases)
+
+### Mac-Sicherheitswarnung beim Öffnen
+
+Falls du die experimentelle DMG direkt aus diesem Repository heruntergeladen hast und macOS meldet, dass Apple die App nicht auf Schadsoftware überprüfen konnte:
+
+1. DMG öffnen und Govee Pixelstudio in **Programme** ziehen.
+2. App einmal starten. Bei der Sicherheitsmeldung auf **Fertig** klicken.
+3. **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und zum Bereich **Sicherheit** scrollen.
+4. Nur wenn du der Herkunft der Datei vertraust, auf **Dennoch öffnen** klicken und die Ausnahme bestätigen.
+
+Diese Ausnahme betrifft die betreffende App; der allgemeine macOS-Sicherheitsschutz bleibt aktiv. Sie ersetzt keine Schadsoftwareprüfung durch Apple. Bei der Meldung „beschädigt“ oder einem abweichenden Signaturfehler solltest du die Datei nicht öffnen, sondern die HTML-Version verwenden.
+
+[Offizielle Anleitung von Apple: Sicher Apps auf dem Mac öffnen](https://support.apple.com/de-de/102445)
 
 ## Funktionen
 

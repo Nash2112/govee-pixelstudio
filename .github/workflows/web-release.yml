@@ -5,11 +5,15 @@ on:
     paths:
       - 'web/index.html'
       - 'package.json'
+      - 'scripts/sync-version.cjs'
       - 'tests/**'
       - '.github/workflows/web-release.yml'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: pixelstudio-web-release
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -46,4 +50,24 @@ jobs:
             echo "Web-Release $tag existiert bereits."
           else
             gh release create "$tag" Govee-Pixelstudio.html --target "$GITHUB_SHA" --latest=false --title "Govee Pixelstudio Web v${version}" --notes "Eigenständige HTML-Version. Herunterladen und im Browser öffnen. Keine Anmeldung, Installation oder Internetverbindung nötig. Für macOS, Windows und Linux."
+          fi
+      - name: Dauerhaften HTML-Download aktualisieren
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          tag="web-v${version}"
+          alias="web-latest"
+          notes="Aktuelle geprüfte HTML-Version: v${version}. Datei herunterladen und doppelt anklicken. Keine Installation oder Anmeldung. Die versionierten Web-Releases bleiben unverändert."
+          # Reuse the already published, tested version rather than an unversioned build.
+          mkdir -p published
+          gh release download "$tag" --pattern Govee-Pixelstudio.html --dir published
+          cmp Govee-Pixelstudio.html published/Govee-Pixelstudio.html
+          if gh release view "$alias" >/dev/null 2>&1; then
+            gh release upload "$alias" published/Govee-Pixelstudio.html --clobber
+            gh release edit "$alias" --title "Govee Pixelstudio – aktueller HTML-Download" --notes "$notes" --latest=false
+          else
+            gh release create "$alias" published/Govee-Pixelstudio.html --target "$GITHUB_SHA" --latest=false --title "Govee Pixelstudio – aktueller HTML-Download" --notes "$notes"
           fi
