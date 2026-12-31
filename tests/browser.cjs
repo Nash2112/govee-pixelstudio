@@ -13,7 +13,7 @@ let results=await page.evaluate(()=>{
  for(let i of [0,1,80,159])for(let j of [0,99,479]){let c=parseInt(random[i][j].slice(1),16),p=decoded.pixels[i];check(p[j*4]===c>>16&&p[j*4+1]===(c>>8&255)&&p[j*4+2]===(c&255),'pixel roundtrip')}
  // saturate LZW dictionary with many colors
  const noisy=Array.from({length:N},(_,j)=>'#'+((j*19371+j*j*29)%0xffffff).toString(16).padStart(6,'0'));check(decodeGIF(gifEncode([noisy],100)).pixels.length===1,'high-color GIF');
- $('layoutMode').value='dual';textLayers[0]={...newText(0),text:'AB',dir:'static',x:0,y:0};textLayers[1]={...newText(1),text:'CD',dir:'static',x:0,y:7};miniLayers=[];let f=layoutFrameAt(0,40);check(f.slice(0,200).some(c=>c!=='#000000')&&f.slice(280).some(c=>c!=='#000000'),'dual text');
+ $('layoutMode').value='dual';$('layoutScrollLoop').value='classic';textLayers[0]={...newText(0),text:'AB',dir:'static',x:0,y:0};textLayers[1]={...newText(1),text:'CD',dir:'static',x:0,y:7};miniLayers=[];let f=layoutFrameAt(0,40);check(f.slice(0,200).some(c=>c!=='#000000')&&f.slice(280).some(c=>c!=='#000000'),'dual text');
  textLayers[0].dir='left';textLayers[1].dir='right';let x=layoutFrameAt(1,40),y=layoutFrameAt(5,40);check(x.some((v,i)=>v!==y[i]),'opposite movement');
  // Automatic per-line symbol clearance and full-width restoration.
  let symbol={id:1,color:'#2ee67a',x:30,y:0,width:10,height:5,dir:'static',speed:1,animate:true,flip:false};
@@ -34,6 +34,16 @@ let results=await page.evaluate(()=>{
  for(let l of textLayers){let end=blank();pixelText(end,l,Math.ceil((textWidth(l.text,l.width)+textRegion(l).span)/l.speed),n);check(end.every(c=>c===black),'complete text exit')}
  $('layoutCount').value='40';check(layoutFrameCount()===40&&requiredLayoutFrames(textLayers[1])>40,'manual limit retained');
  let prior=JSON.parse(JSON.stringify(layoutSnapshot()));delete prior.countModeVersion;restoreLayout(prior);check($('layoutCount').value==='auto','legacy default 40 migrated');
+ // Seamless repeating bands: both directions, 160 frames, no blank rows,
+ // and the frame after the last is identical to frame 0, not a forced reset.
+ $('layoutScrollLoop').value='seamless';$('layoutCount').value='160';textLayers[0].dir='left';textLayers[1].dir='right';
+ let first=layoutFrameAt(0,160),next=layoutFrameAt(160,160);
+ check(first.every((v,i)=>v===next[i]),'exact cycle closure');
+ for(let i=0;i<160;i++){let frame=layoutFrameAt(i,160);check(frame.slice(0,200).some(c=>c!==black)&&frame.slice(280).some(c=>c!==black),'no dark row '+i)}
+ for(let l of textLayers){let plan=scrollPlan(l,160),step=mod(seamlessPhase(plan,160,160)-seamlessPhase(plan,159,160),plan.period);check(step===Math.floor(plan.speed)||step===Math.ceil(plan.speed),'seam step within regular motion');check(seamlessPhase(plan,0,160)===seamlessPhase(plan,160,160),'phase closure')}
+ let loopGif=decodeGIF(gifEncode(Array.from({length:160},(_,i)=>layoutFrameAt(i,160)),150,false));check(loopGif.pixels.length===160,'seamless GIF frames');
+ for(let effect of ['rainbow','glint','snow','pulse']){textLayers[0].effect=effect;let x=layoutFrameAt(0,160),y=layoutFrameAt(160,160);check(x.every((v,i)=>v===y[i]),effect+' seam')};textLayers[0].effect='none';
+ $('layoutScrollLoop').value='classic';check(layoutFrameAt(0,160).every(c=>c===black),'classic still starts dark');
  textLayers[0].x=0;
  $('layoutMode').value='split';$('splitHeight').value='12';$('splitHold').value='4';$('splitAction').value='both';textLayers[0].text='2027';textLayers[0].x=10;let blankStart=layoutFrameAt(0,40),center=layoutFrameAt(19,40);check(blankStart.every(c=>c===black)&&center.some(c=>c!==black),'split join');
  return {oldMotifs:BUILTIN.length,mini:MINIS.length,compressed:merged.length,uncompressed:raw.length,bytes160:bytes.length};
@@ -42,7 +52,7 @@ let results=await page.evaluate(()=>{
  await page.getByLabel('Symbol anzeigen',{exact:true}).uncheck();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
  await page.getByLabel('Symbol anzeigen',{exact:true}).check();assert.match(await page.locator('#textArea0').textContent(),/29 LEDs/);
  await page.locator('#miniLayers button').first().click();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
- await page.locator('#layoutTexts input[type=text]').nth(0).fill('FROH 2027');await page.locator('#layoutTexts input[type=text]').nth(1).fill('WÜNSCHEN ANNA + MAX');await page.selectOption('#layoutCount','auto');assert.match(await page.locator('#layoutInfo').textContent(),/Automatisch: 160 Bilder/);await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
+ await page.locator('#layoutTexts input[type=text]').nth(0).fill('FROH 2027');await page.locator('#layoutTexts input[type=text]').nth(1).fill('WÜNSCHEN ANNA + MAX');await page.selectOption('#layoutScrollLoop','seamless');await page.selectOption('#layoutCount','auto');assert.match(await page.locator('#layoutInfo').textContent(),/Automatisch: 160 Bilder/);await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');assert.ok(await page.evaluate(()=>frames[0].some(c=>c!==black)));await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
  await page.selectOption('#testFrames','160');await page.click('#makeTest');await page.waitForTimeout(150);assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');assert.match(await page.locator('#exportInfo').textContent(),/160 Bilder/);
  let downloading=page.waitForEvent('download');await page.click('#gif');let dl=await downloading;assert.ok(dl.suggestedFilename().endsWith('.gif'));
  await page.selectOption('#exportFrames','10');await page.waitForTimeout(150);assert.equal(await page.locator('#gif').isDisabled(),true);
