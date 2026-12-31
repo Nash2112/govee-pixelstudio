@@ -27,6 +27,14 @@ let results=await page.evaluate(()=>{
  textLayers[0].autoSpan=false;textLayers[0].span=20;miniLayers=[];check(textRegion(textLayers[0]).span===20,'manual range retained');
  let legacy=layoutSnapshot();legacy=JSON.parse(JSON.stringify(legacy));delete legacy.textLayers[0].autoSpan;legacy.textLayers[0].span=29;restoreLayout(legacy);check(textLayers[0].autoSpan&&textRegion(textLayers[0]).span===40,'legacy default migrated');
  textLayers[0].autoSpan=true;miniLayers=[];
+ // Long greetings use a sufficient frame preset and plus/ampersand are real glyphs.
+ check(glyphs('+')[0].join('/')==='000/010/111/010/000','plus glyph');check(glyphs('&')[0].join('/')!==glyphs('?')[0].join('/'),'ampersand glyph');
+ textLayers=[{...newText(0),text:'FROH 2027',dir:'left'}, {...newText(1),text:'WÜNSCHEN ANNA + MAX',dir:'right'}];miniLayers=[];
+ $('layoutCount').value='auto';let n=layoutFrameCount();check(n===160&&n>=requiredLayoutFrames(textLayers[1]),'auto long greeting '+n);
+ for(let l of textLayers){let end=blank();pixelText(end,l,Math.ceil((textWidth(l.text,l.width)+textRegion(l).span)/l.speed),n);check(end.every(c=>c===black),'complete text exit')}
+ $('layoutCount').value='40';check(layoutFrameCount()===40&&requiredLayoutFrames(textLayers[1])>40,'manual limit retained');
+ let prior=JSON.parse(JSON.stringify(layoutSnapshot()));delete prior.countModeVersion;restoreLayout(prior);check($('layoutCount').value==='auto','legacy default 40 migrated');
+ textLayers[0].x=0;
  $('layoutMode').value='split';$('splitHeight').value='12';$('splitHold').value='4';$('splitAction').value='both';textLayers[0].text='2027';textLayers[0].x=10;let blankStart=layoutFrameAt(0,40),center=layoutFrameAt(19,40);check(blankStart.every(c=>c===black)&&center.some(c=>c!==black),'split join');
  return {oldMotifs:BUILTIN.length,mini:MINIS.length,compressed:merged.length,uncompressed:raw.length,bytes160:bytes.length};
  });console.log(results);
@@ -34,7 +42,7 @@ let results=await page.evaluate(()=>{
  await page.getByLabel('Symbol anzeigen',{exact:true}).uncheck();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
  await page.getByLabel('Symbol anzeigen',{exact:true}).check();assert.match(await page.locator('#textArea0').textContent(),/29 LEDs/);
  await page.locator('#miniLayers button').first().click();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
- await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
+ await page.locator('#layoutTexts input[type=text]').nth(0).fill('FROH 2027');await page.locator('#layoutTexts input[type=text]').nth(1).fill('WÜNSCHEN ANNA + MAX');await page.selectOption('#layoutCount','auto');assert.match(await page.locator('#layoutInfo').textContent(),/Automatisch: 160 Bilder/);await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
  await page.selectOption('#testFrames','160');await page.click('#makeTest');await page.waitForTimeout(150);assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');assert.match(await page.locator('#exportInfo').textContent(),/160 Bilder/);
  let downloading=page.waitForEvent('download');await page.click('#gif');let dl=await downloading;assert.ok(dl.suggestedFilename().endsWith('.gif'));
  await page.selectOption('#exportFrames','10');await page.waitForTimeout(150);assert.equal(await page.locator('#gif').isDisabled(),true);

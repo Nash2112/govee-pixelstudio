@@ -23,7 +23,7 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 - 10 Bilder als DIY-Standard, bis zu 160 experimentelle Animationsbilder mit Live-Vorschau
 - Textgenerator mit Schrifthöhe von 5 bis 12 Pixeln und variabler Breite
 - **40 animierte Motivvorlagen** in Kategorien mit Vorschau und Suche
-- **Text- und Symbolstudio:** zwei unabhängig bewegte, positionierbare Textzeilen; automatische Textbereichs-Anpassung an feststehende Mini-Symbole (ab 0.4.1), alternativ manuelle Breite; große Schrift mit gegenläufigen Hälften, Zusammenführen und Auseinanderlaufen; fünf Schrifteffekte
+- **Text- und Symbolstudio:** zwei unabhängig bewegte, positionierbare Textzeilen; automatische Textbereichs-Anpassung an feststehende Mini-Symbole (ab 0.4.1), alternativ manuelle Breite; automatische Anzahl der Animationsbilder für vollständige Laufschrift (ab 0.4.3, bis 160 Bilder), Plus- und Et-Zeichen; große Schrift mit gegenläufigen Hälften, Zusammenführen und Auseinanderlaufen; fünf Schrifteffekte
 - **40 Mini-Grafiken** (inkl. Akku, Ladebalken, Sinuskurve und Sonnenaufgang), bis zu sechs frei positionierbare, skalierbare, spiegelbare und animierbare Symbol-Layer
 - Komprimierter GIF-Export mit optionaler Zusammenfassung gleicher Bilder, exakter Dateigrößenanzeige und einstellbaren Exportlimits
 - Testanimationen mit 10, 20, 40, 80 und 160 eindeutig unterscheidbaren Bildern
