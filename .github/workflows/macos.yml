@@ -56,12 +56,7 @@ jobs:
             echo "Der Tag stimmt nicht mit der Projektversion überein."; exit 1
           fi
           if gh release view "$tag" >/dev/null 2>&1; then
-            if [[ "$tag" == "v0.4.0" ]] && [[ "$(gh api repos/$GITHUB_REPOSITORY/git/ref/tags/$tag --jq .object.sha)" == "7c6effd84559ca6cd87668b4f9127196f34d93c9" ]]; then
-              gh release upload "$tag" src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg --clobber
-              gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=true
-            else
-              echo "Release $tag existiert bereits; das neue CI-Artefakt bleibt verfügbar."
-            fi
+            echo "Release $tag existiert bereits; das neue CI-Artefakt bleibt verfügbar."
           else
             gh release create "$tag" src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg --target "$GITHUB_SHA" --title "Govee Pixelstudio $tag" --notes "Mac mit Apple Silicon (M1 und neuer). Ad-hoc signiert; App-Bundle und DMG-Signatur im Build geprüft. Nicht mit Apple Developer ID signiert oder notarisiert."
           fi

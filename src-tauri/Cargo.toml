@@ -1,6 +1,6 @@
 [package]
 name = "govee-pixelstudio"
-version = "0.4.0"
+version = "0.4.1"
 description = "Offline-Pixeleditor für das Govee H6811"
 license = "MIT"
 edition = "2021"

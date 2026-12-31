@@ -15,10 +15,26 @@ let results=await page.evaluate(()=>{
  const noisy=Array.from({length:N},(_,j)=>'#'+((j*19371+j*j*29)%0xffffff).toString(16).padStart(6,'0'));check(decodeGIF(gifEncode([noisy],100)).pixels.length===1,'high-color GIF');
  $('layoutMode').value='dual';textLayers[0]={...newText(0),text:'AB',dir:'static',x:0,y:0};textLayers[1]={...newText(1),text:'CD',dir:'static',x:0,y:7};miniLayers=[];let f=layoutFrameAt(0,40);check(f.slice(0,200).some(c=>c!=='#000000')&&f.slice(280).some(c=>c!=='#000000'),'dual text');
  textLayers[0].dir='left';textLayers[1].dir='right';let x=layoutFrameAt(1,40),y=layoutFrameAt(5,40);check(x.some((v,i)=>v!==y[i]),'opposite movement');
+ // Automatic per-line symbol clearance and full-width restoration.
+ let symbol={id:1,color:'#2ee67a',x:30,y:0,width:10,height:5,dir:'static',speed:1,animate:true,flip:false};
+ textLayers=[{...newText(0),text:'F',dir:'left'}, {...newText(1),text:'F',dir:'right'}];miniLayers=[symbol];
+ check(textRegion(textLayers[0]).span===29&&textRegion(textLayers[1]).span===40,'symbol reserves only overlapping row');
+ let reserved=layoutFrameAt(1,40);check(reserved[28]===textLayers[0].color&&reserved[39]!==textLayers[0].color,'right entry at symbol edge');
+ miniLayers[0].visible=false;let full=layoutFrameAt(1,40);check(full[39]===textLayers[0].color&&full[28]!==textLayers[0].color,'rightmost LED entry restored');
+ check(textRegion(textLayers[0]).span===40,'hidden symbol full width');miniLayers=[];check(textRegion(textLayers[0]).span===40,'no symbols full width');symbol.visible=true;
+ miniLayers=[{...symbol,x:0}];check(textRegion(textLayers[0]).x===11&&textRegion(textLayers[0]).span===29,'left symbol clearance');
+ miniLayers=[{...symbol,dir:'left'}];check(textRegion(textLayers[0]).span===40,'moving symbol not reserved');
+ textLayers[0].autoSpan=false;textLayers[0].span=20;miniLayers=[];check(textRegion(textLayers[0]).span===20,'manual range retained');
+ let legacy=layoutSnapshot();legacy=JSON.parse(JSON.stringify(legacy));delete legacy.textLayers[0].autoSpan;legacy.textLayers[0].span=29;restoreLayout(legacy);check(textLayers[0].autoSpan&&textRegion(textLayers[0]).span===40,'legacy default migrated');
+ textLayers[0].autoSpan=true;miniLayers=[];
  $('layoutMode').value='split';$('splitHeight').value='12';$('splitHold').value='4';$('splitAction').value='both';textLayers[0].text='2027';textLayers[0].x=10;let blankStart=layoutFrameAt(0,40),center=layoutFrameAt(19,40);check(blankStart.every(c=>c===black)&&center.some(c=>c!==black),'split join');
  return {oldMotifs:BUILTIN.length,mini:MINIS.length,compressed:merged.length,uncompressed:raw.length,bytes160:bytes.length};
  });console.log(results);
- await page.selectOption('#layoutMode','dual');await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
+ await page.selectOption('#layoutMode','dual');await page.evaluate(()=>{textLayers=[newText(0),newText(1)];miniLayers=[{id:1,color:'#2ee67a',x:30,y:0,width:10,height:5,dir:'static',speed:1,animate:true,flip:false,visible:true}];renderLayoutControls();drawLayoutPreview()});assert.match(await page.locator('#textArea0').textContent(),/29 LEDs/);
+ await page.getByLabel('Symbol anzeigen',{exact:true}).uncheck();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
+ await page.getByLabel('Symbol anzeigen',{exact:true}).check();assert.match(await page.locator('#textArea0').textContent(),/29 LEDs/);
+ await page.locator('#miniLayers button').first().click();assert.match(await page.locator('#textArea0').textContent(),/40 LEDs/);
+ await page.selectOption('#layoutCount','80');await page.click('#applyLayout');assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 80');
  await page.selectOption('#testFrames','160');await page.click('#makeTest');await page.waitForTimeout(150);assert.equal(await page.locator('#currentLabel').textContent(),'Bild 1 / 160');assert.match(await page.locator('#exportInfo').textContent(),/160 Bilder/);
  let downloading=page.waitForEvent('download');await page.click('#gif');let dl=await downloading;assert.ok(dl.suggestedFilename().endsWith('.gif'));
  await page.selectOption('#exportFrames','10');await page.waitForTimeout(150);assert.equal(await page.locator('#gif').isDisabled(),true);

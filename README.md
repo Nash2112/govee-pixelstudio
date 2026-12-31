@@ -23,7 +23,7 @@ Ein kostenloser, unabhängiger Pixelgrafik- und Animationseditor. Erstelle eigen
 - 10 Bilder als DIY-Standard, bis zu 160 experimentelle Animationsbilder mit Live-Vorschau
 - Textgenerator mit Schrifthöhe von 5 bis 12 Pixeln und variabler Breite
 - **40 animierte Motivvorlagen** in Kategorien mit Vorschau und Suche
-- **Text- und Symbolstudio:** zwei unabhängig bewegte, positionierbare Textzeilen; große Schrift mit gegenläufigen Hälften, Zusammenführen und Auseinanderlaufen; fünf Schrifteffekte
+- **Text- und Symbolstudio:** zwei unabhängig bewegte, positionierbare Textzeilen; automatische Textbereichs-Anpassung an feststehende Mini-Symbole (ab 0.4.1), alternativ manuelle Breite; große Schrift mit gegenläufigen Hälften, Zusammenführen und Auseinanderlaufen; fünf Schrifteffekte
 - **40 Mini-Grafiken** (inkl. Akku, Ladebalken, Sinuskurve und Sonnenaufgang), bis zu sechs frei positionierbare, skalierbare, spiegelbare und animierbare Symbol-Layer
 - Komprimierter GIF-Export mit optionaler Zusammenfassung gleicher Bilder, exakter Dateigrößenanzeige und einstellbaren Exportlimits
 - Testanimationen mit 10, 20, 40, 80 und 160 eindeutig unterscheidbaren Bildern
@@ -43,7 +43,7 @@ PNG-Import ist am H6811 erprobt. GIF-Import und längere Animationen müssen am 
 
 ## Vorherige Version
 
-[Mac 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/v0.3.1) · [HTML 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/web-v0.3.1). Die alten Release-Dateien bleiben unverändert.
+[Mac 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/v0.3.1) · [HTML 0.3.1](https://github.com/Nash2112/govee-pixelstudio/releases/tag/web-v0.3.1). Die alten Release-Dateien bleiben unverändert. [Mac 0.4.0](https://github.com/Nash2112/govee-pixelstudio/releases/tag/v0.4.0) · [HTML 0.4.0](https://github.com/Nash2112/govee-pixelstudio/releases/tag/web-v0.4.0).
 
 ## Datenschutz
 
